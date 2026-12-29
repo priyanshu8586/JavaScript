@@ -1,2 +1,2 @@
-document.body.style.backgroundColor =red;
-document.title = ("style page")
+document.body.style.backgroundColor ="red";
+document.title = "Priyanshu ka page "
