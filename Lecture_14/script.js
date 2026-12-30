@@ -11,3 +11,12 @@ document.getElementById("redbox").style.backgroundColor = "red"
 document.querySelector(".box").style.backgroundColor = "green";
 
 console.log(document.querySelectorAll(".box"))
+
+
+document.querySelectorAll(".box").forEach(e =>{
+    e.style.backgroundColor = "green";
+}) 
+
+document.getElementsByTagName
+document.getElementsByClassName
+document.getElementsByName
