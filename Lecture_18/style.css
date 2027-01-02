@@ -1,0 +1,296 @@
+/* Concept: a clapperboard slate that shoots film-strip cards */
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Oswald:wght@500;600&display=swap');
+
+:root {
+    --set: #d9d3c3;        /* studio floor */
+    --slate: #1b1d1a;      /* board */
+    --film: #0e0f0d;       /* film base */
+    --chalk: #f3efe3;
+    --chalk-dim: #a9a89c;
+    --tape: #f2c12e;       /* gaffer tape accent */
+    --line: rgba(243, 239, 227, 0.22);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--set);
+    color: var(--chalk);
+    font-family: 'Courier Prime', monospace;
+    padding: 24px 16px;
+}
+
+/* ---------- Layout ---------- */
+.container {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+/* ---------- Clapperboard form ---------- */
+.container > h2,
+.container > input,
+.container > button {
+    background-color: var(--slate);
+    min-width: 0;
+}
+
+.container > h2 {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1.15;
+    padding: 0 20px 16px;
+    border-radius: 6px 6px 0 0;
+    border-bottom: 2px solid var(--chalk);
+}
+
+/* clapper stripes */
+.container > h2::before {
+    content: "";
+    display: block;
+    height: 36px;
+    margin: 0 -20px 16px;
+    border-radius: 6px 6px 0 0;
+    border-bottom: 4px solid var(--film);
+    background: repeating-linear-gradient(
+        -50deg,
+        var(--chalk) 0 28px,
+        var(--film) 28px 56px
+    );
+}
+
+.container > input {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 16px 20px;
+    font: 400 16px 'Courier Prime', monospace;
+    color: var(--chalk);
+    caret-color: var(--tape);
+}
+
+.container > input::placeholder {
+    color: var(--chalk-dim);
+}
+
+.container > input:focus {
+    outline: 2px solid var(--tape);
+    outline-offset: -4px;
+}
+
+#generate {
+    border: 0;
+    border-top: 16px solid var(--slate);
+    border-radius: 0 0 6px 6px;
+    box-shadow: inset 0 0 0 100px var(--tape);
+    color: var(--film);
+    font: 600 20px 'Oswald', sans-serif;
+    padding: 14px;
+    cursor: pointer;
+    transition: filter 150ms, transform 150ms;
+}
+
+#generate:hover { filter: brightness(1.08); }
+#generate:active { transform: translateY(3px); }
+#generate:focus-visible {
+    outline: 3px solid var(--film);
+    outline-offset: 2px;
+}
+
+/* ---------- Card area ---------- */
+.container-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    align-content: start;
+    gap: 24px;
+    margin-top: 32px;
+    counter-reset: take;
+}
+
+.container-cards:empty::before {
+    content: "No takes yet. Fill the slate and create your first card.";
+    grid-column: 1 / -1;
+    border: 2px dashed var(--slate);
+    border-radius: 6px;
+    color: var(--slate);
+    text-align: center;
+    padding: 64px 24px;
+    line-height: 1.6;
+}
+
+/* ---------- Film-strip card ---------- */
+.card {
+    counter-increment: take;
+    background: var(--film);
+    border-radius: 4px;
+    min-width: 0;
+    animation: roll 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.thumbnail {
+    position: relative;
+    padding: 24px 12px;
+}
+
+/* sprocket holes, top and bottom */
+.thumbnail::before,
+.thumbnail::after {
+    content: "";
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    height: 10px;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--set) 0 12px,
+        transparent 12px 24px
+    );
+}
+
+.thumbnail::before { top: 7px; }
+.thumbnail::after  { bottom: 7px; }
+
+.thumbnail img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--slate);
+    color: var(--chalk-dim);
+    border-radius: 2px;
+}
+
+/* timecode tag */
+.duration {
+    position: absolute;
+    right: 18px;
+    bottom: 30px;
+    background: var(--film);
+    color: var(--tape);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 2px;
+}
+
+.details {
+    padding: 4px 14px 16px;
+    overflow-wrap: anywhere;
+}
+
+.details::before {
+    content: "Take " attr(data-take);;
+    display: inline-block;
+    background: var(--tape);
+    color: var(--film);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 2px 10px;
+    margin-bottom: 10px;
+    transform: rotate(-2deg);
+}
+
+.details .title {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 500;
+    font-size: 19px;
+    line-height: 1.35;
+    margin-bottom: 6px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+.info {
+    color: var(--chalk-dim);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+@keyframes roll {
+    from { opacity: 0; transform: translateX(24px); }
+}
+
+/* ---------- Desktop: slate left, footage right ---------- */
+@media (min-width: 800px) {
+    body { padding: 48px 32px; }
+
+    .container {
+        grid-template-columns: 340px minmax(0, 1fr);
+        grid-template-rows: repeat(8, auto) 1fr;
+        column-gap: 40px;
+    }
+
+    .container > h2,
+    .container > input,
+    .container > button {
+        grid-column: 1;
+    }
+
+    .container-cards {
+        grid-column: 2;
+        grid-row: 1 / 10;
+        margin-top: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card { animation: none; }
+    #generate { transition: none; }
+}
+
+
+.download {
+    display: block;
+    width: calc(100% - 28px);
+    margin: 0 14px 14px;
+    padding: 10px;
+    border: 1px solid var(--tape);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--tape);
+    font: 700 14px 'Courier Prime', monospace;
+    cursor: pointer;
+}
+
+.download:hover {
+    background: var(--tape);
+    color: var(--film);
+}
+
+.drop-box {
+    background: var(--slate);
+    outline: 2px dashed var(--tape);
+    outline-offset: -12px;
+    padding: 32px 24px;
+    text-align: center;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.drop-box input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.drop-box:focus-within {
+    outline-style: solid;
+}
+
+@media (min-width: 800px) {
+    .container { grid-template-rows: repeat(9, auto) 1fr; }
+    .drop-box { grid-column: 1; }
+    .container-cards { grid-row: 1 / 11; }
+}

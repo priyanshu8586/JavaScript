@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Card Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>YouTube Card Generator</h2>
+
+        <input type="text" id="title" placeholder="Video Title">
+        <input type="text" id="channel" placeholder="Channel Name">
+        <input type="number" id="views" placeholder="Views">
+        <input type="number" id="months" placeholder="Months Ago">
+        <input type="text" id="duration" placeholder="Duration (31:20)">
+        <input type="url" id="thumbnail" placeholder="Thumbnail URL">
+
+        <button id="generate">Create Card</button>
+
+        <div class="container-cards"></div>
+    </div>
+
+   <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+  <script src="Script.js"></script>
+</body>
+</html>
